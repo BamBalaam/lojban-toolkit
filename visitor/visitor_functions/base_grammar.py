@@ -1,10 +1,9 @@
-from parsimonious.nodes import Node
-
 def visit_LOJBAN_TEXT(self, node, visited_children):
-    for child in visited_children[:-1]:
-        if type(child) is not Node:
-            self.output["sentences"].append(child)
-    return
+    first, subsequent, _ = visited_children
+    self.output["sentences"].append(first)
+    # The visitor returns a node for an empty repetition, otherwise a list.
+    if isinstance(subsequent, list):
+        self.output["sentences"].extend(subsequent)
 
 def visit_SENTENCE(self, node, visited_children):
     sentence = {"sentence": node.text, "segments": []}
@@ -46,5 +45,5 @@ def visit_FUhIVLA(self, node, visited_children):
     return _visit_brivla(self, node, visited_children)
 
 def visit_CMENE(self, node, visited_children):
-    literal = visited_children[0].text
+    literal = node.text.strip()
     return {literal: {"type": "cmene", "definition": "name of a person or thing"}}
