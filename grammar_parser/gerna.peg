@@ -38,6 +38,7 @@ EOL = "EOL"
 LOJBAN_WORDS_OR_EXPRESSIONS = CMAVO / TANRU_OR_BRIVLA / CMENE
 TANRU_OR_BRIVLA = TANRU / BRIVLA
 
+# Inline comments following literal cmavo rules supply their visitor definitions.
 # Cmavo are the structure words that hold the Lojban language together.
 # There are over a hundred subcategories of cmavo (called "selma'o").
 # These will always be prefaced by the "SELMAhO_" identifier in this grammar.
@@ -85,7 +86,7 @@ CMENE = !SELMAhO_I (~r"\.?[A-Za-z]+\.?") _
 # ----------------------------------------------------------------------------
 
 # selma'o ZEI (Section 4.6): join two words to create a lujvo (e.g. "xy. zei kantu" = X-ray)
-ZEI = "zei" _
+ZEI = "zei" _ # join two words to create a lujvo
 SELMAhO_ZEI = (GISMU / FUhIVLA / CMENE) ZEI (GISMU / FUhIVLA / CMENE)
 
 ##################################
@@ -99,7 +100,7 @@ TANRU = BRIVLA{2,}
 
 # selma'o BO (Section 5.3, Section 15.6 and Section 18.17): scope grouping, i.e. differentiate between "big dog-catcher" and "big-dog catcher"
 SELMAhO_BO = BO
-BO = "bo" _
+BO = "bo" _ # scope grouping
 
 # selma'o KE and KEhE (Section 5.5): grouping parentheses - a much more explicit way of grouping words together
 SELMAhO_KE = KE
@@ -108,12 +109,12 @@ SELMAhO_KEhE = KEhE
 KEhE = "ke'e" _  # end grouping
 
 # selma'o BE, BEI and BEhO (Section 5.7): linked sumti marker, separator and terminator
-SELMAhO_BE = "be" _
-SELMAhO_BEI = "bei" _
-SELMAhO_BEhO = "be'o" _
+SELMAhO_BE = "be" _ # linked sumti marker
+SELMAhO_BEI = "bei" _ # linked sumti separator
+SELMAhO_BEhO = "be'o" _ # linked sumti terminator
 
 # selma'o CO (Section 5.8): inversion of tanru
-SELMAhO_CO = "co" _
+SELMAhO_CO = "co" _ # inversion of tanru
 
 # selma'o MOI (Section 5.9 and Section 18.18): change a number to an ordinal or cardinal selbri
 # SELMAhO_MOI = ""
@@ -123,10 +124,10 @@ SELMAhO_CO = "co" _
 # SELMAhO_MEhU = ""
 
 # selma'o SE (Section 5.11, Section 9.4, and Section 2.7): Varying order of sumti
-SE = "se" _
-TE = "te" _
-VE = "ve" _
-XE = "xe" _
+SE = "se" _ # Swap x1 and x2 in the following selbri
+TE = "te" _ # Swap x1 and x3 in the following selbri
+VE = "ve" _ # Swap x1 and x4 in the following selbri
+XE = "xe" _ # Swap x1 and x5 in the following selbri
 SELMAhO_SE = SE / TE / VE / XE
 
 ####################
@@ -142,11 +143,11 @@ SELMAhO_SE = SE / TE / VE / XE
 
 # selma'o LE and LA (Section 6.2): Descriptions
 SELMAhO_LE = LE / LO / LOhI / LOhE / LEhE
-LE = "le" _   # the, the one(s) described as
-LO = "lo" _   # some, some of those which really are
-LOhI = "lo'i" _ # the set of those which really are
-LOhE = "lo'e" _ # the typical member of those which really are
-LEhE = "le'e" _ # the stereotypical one described as
+LE = "le" _ # The, the one(s) described as
+LO = "lo" _ # Some, some of those which really are
+LOhI = "lo'i" _ # The set of those which really are
+LOhE = "lo'e" _ # The typical member of those which really are
+LEhE = "le'e" _ # The stereotypical one described as
 SELMAhO_LA = LA
 LA = "la" _ # the ones named
 
@@ -166,22 +167,22 @@ VUhI = "vu'i" _ # A sequence formed from
 
 # Elidable terminator - selma'o LUhU (Section 6.10)
 SELMAhO_LUhU = LUhU
-LUhU = "lu'u" _
+LUhU = "lu'u" _ # elidable terminator
 
 # Greeting - selma'o COI (Section 6.11 and Section 13.14)
 SELMAhO_COI = ( COI / COhO )
-COI = "coi" '.'{0,1} _   # Greeting
-COhO = "co'o" '.'{0,1} _ # Goodbye
+COI = "coi" '.'{0,1} _ # greetings
+COhO = "co'o" '.'{0,1} _ # goodbye
 
 # selma'o MIhE (Section 7.2): Address pro-sumti ("I am called")
 SELMAhO_MIhE = MIhE
-MIhE = "mi'e" _
+MIhE = "mi'e" _ # I am called (address pro-sumti)
 
 # selma'o LU and LIhU (Section 19.10): Quotation of Lojban words
 SELMAhO_LU = LU
-LU = "lu" _
+LU = "lu" _ # start quote of Lojban words
 SELMAhO_LIhU = LIhU
-LIhU = "li'u" _
+LIhU = "li'u" _ # end quote of Lojban words
 
 ###########################
 # Pro-sumti and Pro-bridi #
@@ -237,28 +238,29 @@ ZIhO = "zi'o" _ # Nonexistent value
 
 # selma'o KOhA: ko'a-series (Section 7.5): Assigned pro-sumti
 KOhA_ASSIGNED_SERIES = (KOhA1 / KOhA2 / KOhA3 / KOhA4 / KOhA5 / FOhA1 / FOhA2 / FOhA3 / FOhA4 / FOhA5)
-KOhA1 = "ko'a" _
-KOhA2 = "ko'e" _
-KOhA3 = "ko'i" _
-KOhA4 = "ko'o" _
-KOhA5 = "ko'u" _
-FOhA1 = "fo'a" _
-FOhA2 = "fo'e" _
-FOhA3 = "fo'i" _
-FOhA4 = "fo'o" _
-FOhA5 = "fo'u" _
+KOhA1 = "ko'a" _ # Assigned pro-sumti #1
+KOhA2 = "ko'e" _ # Assigned pro-sumti #2
+KOhA3 = "ko'i" _ # Assigned pro-sumti #3
+KOhA4 = "ko'o" _ # Assigned pro-sumti #4
+KOhA5 = "ko'u" _ # Assigned pro-sumti #5
+FOhA1 = "fo'a" _ # Assigned pro-sumti #6
+FOhA2 = "fo'e" _ # Assigned pro-sumti #7
+FOhA3 = "fo'i" _ # Assigned pro-sumti #8
+FOhA4 = "fo'o" _ # Assigned pro-sumti #9
+FOhA5 = "fo'u" _ # Assigned pro-sumti #10
 
 # selma'o KOhA: vo'a-series (Section 7.8): Reflexive pronouns
-KOhA_VOhA_SERIES = (VOhA / VOhE / VOhI / VOhU)
+KOhA_VOhA_SERIES = (VOhA / VOhE / VOhI / VOhO / VOhU)
 VOhA = "vo'a" _ # Reflexive for x1 place
 VOhE = "vo'e" _ # Reflexive for x2 place
 VOhI = "vo'i" _ # Reflexive for x3 place
-VOhU = "vo'u" _ # Reflexive for x4 place
+VOhO = "vo'o" _ # Reflexive for x4 place
+VOhU = "vo'u" _ # Reflexive for x5 place
 
 # Other misc cmavo in selma'o KOhA
 # Asking sumti questions - cmavo "ma" (Section 7.9)
 KOhA_OTHER = MA
-MA = "ma" _
+MA = "ma" _ # asking a sumti question
 
 # Pro-bridi - selma'o GOhA (Section 7.1)
 SELMAhO_GOhA = GOhA_GOhI_SERIES / GOhA_OTHER
@@ -276,7 +278,7 @@ NOhA = "no'a" _ # Repeats outer bridi
 # Other misc cmavo in selma'o GOhA
 # Asking bridi questions: cmavo "mo" (Section 7.9)
 GOhA_OTHER = MO
-MO = "mo" _
+MO = "mo" _ # asking a bridi question
 
 # selma'o CEI (Section 7.5)
 # SELMAhO_CEI = ""
@@ -296,7 +298,7 @@ MO = "mo" _
 
 # selma'o CU (Section 9.2): Separator
 SELMAhO_CU = CU
-CU = "cu" _
+CU = "cu" _ # separator
 
 # selma'o FA (Section 9.3): Tagging sumti explicitly
 SELMAhO_FA = FA / FE / FI / FO / FU
