@@ -363,6 +363,32 @@ def visit_SELMAhO_FA(self, node, visited_children):
         }
     }
 
+def visit_SELMAhO_BY(self, node, visited_children):
+    literal = node.text.strip()
+    # Consonants use "by.", vowels use ".abu", and ".y'y" names the apostrophe.
+    letter = "'" if literal == ".y'y" else literal.lstrip(".")[0]
+    return {
+        literal: {
+            "definition": f"letteral for {letter}",
+            "type": "cmavo / selma'o BY",
+        }
+    }
+
+
+def visit_SELMAhO_BAhE(self, node, visited_children):
+    literal = node.text.strip()
+    definitions = {
+        "ba'e": "emphasize next word",
+        "za'e": "next word is nonce",
+    }
+    return {
+        literal: {
+            "definition": definitions[literal],
+            "type": "cmavo / selma'o BAhE",
+        }
+    }
+
+
 def visit_SELMAhO_ZEI(self, node, visited_children):
     return {
         "zei": {
