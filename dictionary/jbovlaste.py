@@ -1,6 +1,7 @@
 import os
 import re
 import sys
+from copy import deepcopy
 
 import xml.etree.ElementTree as ET
 
@@ -56,12 +57,13 @@ class Jbovlaste:
         Jbovlaste._cache[language] = self._dictionary
 
     def get_whole_dict(self):
-        return self._dictionary
+        # Public results can be edited without changing the shared language cache.
+        return deepcopy(self._dictionary)
 
     def get_word_struct(self, word):
         for valsi_type, words in self._dictionary.items():
             if word in words:
-                word_struct = dict(words[word])
+                word_struct = deepcopy(words[word])
                 word_struct["type"] = valsi_type
                 return word_struct
         raise KeyError("Word not found in the jbovlaste.")
@@ -82,7 +84,9 @@ class Jbovlaste:
         return pretty_string
 
     def decompose_definition(self, definition):
-        arguments = re.findall(r"\$.*?\$", definition)
+        # Alternative phrasings may mention the same place several times.
+        # Keep the first occurrence of each marker in definition order.
+        arguments = list(dict.fromkeys(re.findall(r"\$.*?\$", definition)))
         return {"definition": definition, "max_args": len(arguments), "args": arguments}
 
     def get_definition_arguments(self, word):
