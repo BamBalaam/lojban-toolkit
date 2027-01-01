@@ -372,6 +372,17 @@ def visit_SELMAhO_ZEI(self, node, visited_children):
         }
     }
 
+def visit_SELMAhO_UI1(self, node, visited_children):
+    literal = node.text.strip()
+    entry = self.dictionary.get_word_struct(literal.lstrip("."))
+    return {
+        literal: {
+            "definition": entry["definition"],
+            "type": "cmavo / selma'o UI / attitudinal",
+        }
+    }
+
+
 def visit_KOhA_ASSIGNED_SERIES(self, node, visited_children):
     pronouns_definition = {
         "ko'a": "Assigned pro-sumti #1",

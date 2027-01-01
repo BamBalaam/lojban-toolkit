@@ -54,7 +54,7 @@ CMAVO = (
     SELMAhO_CU / SELMAhO_FA /
     SELMAhO_VA / SELMAhO_FAhA / SELMAhO_PU / SELMAhO_ZI /
     SELMAhO_PA / SELMAhO_GUhA /
-    SELMAhO_UI /
+    SELMAhO_UI / SELMAhO_UI1 /
     SELMAhO_BY /
     SELMAhO_BAhE
 )
@@ -355,6 +355,10 @@ GUhA_U = "gu'u" _ # forethought whether-or-not
 ########################################
 # Attitudinal and Emotional Indicators #
 ########################################
+
+# Pure attitudinals (UI1, Section 13.2). Match whole words, including an
+# optional initial pause, so .i stays a separator and .ian. stays a name.
+SELMAhO_UI1 = ~r"\.?([aeiou]'[aeiou]|[iu][aeiou]|ai|au|ei|oi)" _
 
 # selma'o UI (Section 13.1): Discursives and Evidentials
 SELMAhO_UI = (XU / KUhI / JIhA / SIhA / MIhU / POhO / PEhI / ZAhA / RUhA)

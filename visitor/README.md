@@ -1,6 +1,20 @@
 # GentufaVisitor
 
-This Python module goes through a parsed lojban sentence and generates a JSON representation with all its elements tagged and defined.
+`get_output()` returns the input `text` and a list of `sentences`. Each sentence
+has its source text and a list of `segments`. A word maps its spelling to a
+type and definition. Adjacent predicates in the same tanru form a list.
+Predicates can also include dictionary glosses and argument places.
+
+The visitor follows the parse tree when splitting sentences. In
+`mi cusku lu do klama .i mi stali li'u .i mi tavla` the quoted link stays
+inside the first sentence. Delimited ZOI content is one quotation segment.
+The visitor keeps correction words and the words they erase for study.
+A predicate can have valid morphology even when the bundled dictionary has
+no definition. Its segment retains its grammatical type and reports the
+missing definition explicitly.
+
+Use the [parser's syntax tree](../grammar_parser/README.md) for nested clauses,
+exact word boundaries and elided terminators.
 
 ## Usage
 

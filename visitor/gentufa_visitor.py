@@ -8,6 +8,7 @@ from parsimonious.grammar import NodeVisitor
 from dictionary import Jbovlaste
 from grammar_parser import Gentufa
 from visitor import visitor_functions
+from visitor.camxes import sentences
 
 
 def add_functions_as_methods(functions):
@@ -27,11 +28,11 @@ class GentufaVisitor(NodeVisitor):
 
     def __init__(self, parse_tree):
         self.dictionary = Jbovlaste()
-        self.output = {
-            "text": parse_tree.full_text.replace(" EOL", ""),
-            "sentences": [],
-        }
-        self.visit(parse_tree)
+        self.output = {"text": parse_tree.full_text, "sentences": []}
+        if parse_tree.expr_name in ("text", "lesson", "morphology"):
+            self.output["sentences"] = list(sentences(self, parse_tree))
+        else:
+            self.visit(parse_tree)
 
     def get_output(self):
         return self.output
