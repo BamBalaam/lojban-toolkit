@@ -1,23 +1,74 @@
 # Gentufa
 
-This Python module allows the user to parse a lojban sentence, assert if it is valid, and get its Parse Tree.
+Gentufa parses Lojban text with the Camxes grammar. It returns a Parsimonious
+tree with the original spelling and offsets. The grammar includes morphology,
+sentence and paragraph structure, relative clauses, abstractions, tense and
+space, logical connectives, mathematical expressions, quotations and corrections.
 
 ## Usage
 
-Module can either be imported and used in other python files
-
-```
+```python
 from grammar_parser import Gentufa
+from visitor import GentufaVisitor
 
 parser = Gentufa()
-parsed_sentence = parser.get_parsed_text("mi klama le zarci")
+tree = parser.get_parsed_text("mi djica lo nu do klama kei ku", strict=True)
+assert tree.expr_name == "text"
+print(GentufaVisitor(tree).get_json_output())
 ```
 
-or run as-is
+Run `python3 grammar_parser/gentufa.py --strict "mi klama lo zarci"` to see a
+compact syntax tree. The Python result also contains the low-level PEG rules.
 
-`python3 grammar_parser/gentufa.py "mi klama le zarci"`
+- With `strict=True`, a parse must consume the entire input under the Camxes
+  `text` rule. This includes grammatical fragments, elidable terminators and
+  the rule for ignoring text after `fa'o`. Invalid input raises
+  `parsimonious.exceptions.ParseError`.
+- The default also supports looking up a single word and practicing a predicate
+  after `cu`, such as the textbook exercise `cu melbi`. These extra parses have
+  a `lesson` root. A successful parse establishes syntax only. It does not
+  check meaning or whether a speaker supplied the expected arguments.
+- Use `parser.grammar["morphology"].parse(text)` to examine word boundaries
+  independently of sentence syntax. For word definitions and top-level
+  sentences, see the [visitor](../visitor/README.md).
 
-## selma'o not yet covered by this grammar
+The root and internal rule names now follow Camxes. Code reading the original
+flat `LOJBAN_TEXT` tree should use the visitor for its list of segments. The
+parser no longer appends an artificial `EOL` word. The earlier `gerna.peg`
+still supplies short teaching glosses for the words it covers.
+
+## Reference and validation
+
+[camxes.peg](camxes.peg) comes from
+[camxes-py at b55d7a5](https://github.com/lojban/camxes-py/blob/b55d7a54b70c0c7e8d02eb6f74a09c0a7b4b3172/camxes_py/parsers/camxes_ilmen.peg),
+the Parsimonious port of [Ilmentufa's Camxes](https://github.com/lojban/ilmentufa/tree/778ea138f7d150121ca722db7536ce3b123943ac).
+See [the MIT notices](LICENSE.camxes.txt). This version uses the standard
+grammar in that snapshot. Experimental dialects can differ.
+
+The local PEG delegates ZOI delimiter matching to a Python rule, handles
+newlines in the end-of-input and FAhO rules, and trims trailing whitespace.
+The delimiter is local to each match. Deeply nested clauses reuse completed
+matches on a fresh stack without changing Python's global recursion limit.
+The grammar and dictionary ship with the toolkit. Parsing is offline.
+
+`make tests` includes [examples of all 122 selma'o](../tests/test_camxes.py)
+and checks the word classes of all 598 cmavo in the bundled English dictionary.
+For a larger comparison, download the
+[Camxes JavaScript reference cases](https://github.com/lojban/camxes-py/blob/b55d7a54b70c0c7e8d02eb6f74a09c0a7b4b3172/test/camxes_ilmen_js.json)
+and run the following command from the repository root.
+
+```sh
+python3 -m tests.check_camxes_corpus /path/to/camxes_ilmen_js.json --jobs 4
+```
+
+This checks acceptance and rejection, the order and nesting of 26 shared
+syntax rules, and JSON serialization for accepted inputs. The two parsers
+represent whitespace, elisions and some lexical details differently.
+
+## Coverage by section of The Complete Lojban Language
+
+The original 88 entries below are all covered by the context tests. The
+section numbers are retained as a study guide.
 
 - selma'o GEhU (Section 8.3)
 - selma'o GOI (Section 8.3)
